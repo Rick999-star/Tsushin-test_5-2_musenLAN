@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>無線LAN 学習サイト - トップページ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-white shadow-md">
+    <div class="container mx-auto px-6 py-5">
+      <h1 class="text-3xl font-bold text-blue-700">5-2 無線LAN 学習サイト</h1>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-6 py-12 flex-grow">
+    <h2 class="text-2xl font-semibold mb-8 text-center text-gray-700">学習メニュー</h2>
+    <div class="max-w-lg mx-auto space-y-5">
+      <!-- 練習問題へのリンク -->
+      <a href="practice.html" class="block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 px-8 rounded-lg text-center text-xl shadow-lg transition duration-300 ease-in-out transform hover:-translate-y-1">
+        練習問題 (30問)
+      </a>
+      
+      <!-- 実力テスト1へのリンク -->
+      <a href="test1.html" class="block w-full bg-green-600 hover:bg-green-700 text-white font-bold py-5 px-8 rounded-lg text-center text-xl shadow-lg transition duration-300 ease-in-out transform hover:-translate-y-1">
+        実力テスト 第1回 (20問)
+      </a>
+      
+      <!-- 実力テスト2へのリンク -->
+      <a href="test2.html" class="block w-full bg-green-600 hover:bg-green-700 text-white font-bold py-5 px-8 rounded-lg text-center text-xl shadow-lg transition duration-300 ease-in-out transform hover:-translate-y-1">
+        実力テスト 第2回 (20問)
+      </a>
+    </div>
+  </main>
+
+  <footer class="text-center py-6 mt-8 bg-white shadow-inner">
+    <p class="text-gray-500 text-sm">&copy; 2025 無線LAN 学習サイト</p>
+  </footer>
+</body>
+</html>

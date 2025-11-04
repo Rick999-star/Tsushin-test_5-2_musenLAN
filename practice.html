@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>無線LAN 学習サイト - 練習問題</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen">
+  <header class="bg-white shadow-md">
+    <div class="container mx-auto px-6 py-5">
+      <h1 class="text-3xl font-bold text-blue-700">5-2 無線LAN 学習サイト</h1>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-6 py-8">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-700">練習問題 (30問)</h2>
+    <div id="practice-container">
+      <!-- 練習問題はここにJavaScriptによって挿入されます -->
+    </div>
+  </main>
+
+  <footer class="text-center py-6 mt-8 border-t border-gray-200">
+    <a href="index.html" class="text-blue-600 hover:underline">&larr; トップページに戻る</a>
+  </footer>
+
+  <script>
+    // 【練習問題データ】
+    const practiceQuestions = [
+      {
+        "questionNumber": 1,
+        "question": "無線LANの暗号化方式 WEP に関する記述として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "暗号化アルゴリズムにAESを使用している。", "rationale": "AESを使用するのは主にWPA2です。WEPはRC4を使用します。", "isCorrect": false },
+          { "text": "暗号鍵が静的（固定的）であり、解読される危険性が高い。", "rationale": "WEPは固定の暗号鍵を使用するため、脆弱性が高く解読されやすいという問題があります。", "isCorrect": true },
+          { "text": "暗号化プロトコルとしてTKIPを利用する。", "rationale": "TKIPを利用するのはWPAです。", "isCorrect": false },
+          { "text": "現在推奨されている最も安全な方式である。", "rationale": "WEPは脆弱性が多いため、現在は非推奨とされています。WPA2やWPA3が推奨されます。", "isCorrect": false }
+        ],
+        "hint": "WEPは初期の暗号化方式であり、セキュリティ上の弱点が知られています。"
+      },
+      {
+        "questionNumber": 2,
+        "question": "無線LANの暗号化方式 WPA に関する記述として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "暗号化アルゴリズムにAESのみを使用する。", "rationale": "WPAは主にRC4をベースにしたTKIPを使用します。AES (CCMP) はWPA2で必須となりました。", "isCorrect": false },
+          { "text": "WEPの脆弱性を改善するため、暗号鍵を動的に変更するTKIPを採用した。", "rationale": "WPAはWEPの弱点を補うために開発され、TKIPによって暗号鍵を動的に変更します。", "isCorrect": true },
+          { "text": "暗号化アルゴリズムにRC4を使用するが、TKIPは利用しない。", "rationale": "WPAはRC4をベースとしたTKIPを組み合わせてセキュリティを強化しています。", "isCorrect": false },
+          { "text": "認証方式と暗号化方式を総称してWEPと呼ばれる。", "rationale": "WPA (Wi-Fi Protected Access) はWEPの後継規格です。", "isCorrect": false }
+        ],
+        "hint": "WPAはWEPの次世代規格として、鍵管理を強化しました。"
+      },
+      {
+        "questionNumber": 3,
+        "question": "無線LANの暗号化方式 WPA2 に関する記述として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "暗号化アルゴリズムにRC4を使用している。", "rationale": "WPA2は、より強力な暗号化アルゴリズムであるAESを採用しています。", "isCorrect": false },
+          { "text": "暗号化プロトコルとしてTKIPを必須としている。", "rationale": "WPA2は、AESをベースとしたCCMPを必須としています。TKIPはWPAとの互換性のために残されました。", "isCorrect": false },
+          { "text": "WEPよりも脆弱性が多く、現在は非推奨である。", "rationale": "WPA2はWEPやWPAよりも強固なセキュリティを提供し、広く普及しました。", "isCorrect": false },
+          { "text": "暗号化アルゴリズムにAES、暗号化プロトコルにCCMPを採用している。", "rationale": "WPA2は、AES暗号化とCCMPプロトコルの組み合わせにより、高いセキュリティを実現しています。", "isCorrect": true }
+        ],
+        "hint": "WPA2は、現在も広く使われている強固なセキュリティ規格です。"
+      },
+      {
+        "questionNumber": 4,
+        "question": "AES (Advanced Encryption Standard) に関する記述として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "ストリーム暗号方式の一つである。", "rationale": "AESはデータをブロック単位で処理する「ブロック暗号方式」です。", "isCorrect": false },
+          { "text": "WEPで主に使用されていた暗号化アルゴリズムである。", "rationale": "WEPで使われていたのはRC4です。AESはWPA2で採用されました。", "isCorrect": false },
+          { "text": "共通鍵暗号方式であり、WPA2などで採用されている。", "rationale": "AESは暗号化と復号に同じ鍵（共通鍵）を使う対称暗号方式で、WPA2の標準アルゴリズムです。", "isCorrect": true },
+          { "text": "公開鍵暗号方式であり、鍵の配布が容易である。", "rationale": "AESは共通鍵暗号方式です。公開鍵暗号方式の例としてはRSAがあります。", "isCorrect": false }
+        ],
+        "hint": "AESは、米国の標準暗号として採用された信頼性の高いアルゴリズムです。"
+      },
+      {
+        "questionNumber": 5,
+        "question": "RC4 に関する記述として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "ブロック暗号方式の一つである。", "rationale": "RC4はデータを1ビットまたは1バイトずつ逐次的に処理する「ストリーム暗号方式」です。", "isCorrect": false },
+          { "text": "WEPやWPA (TKIP) で利用されたストリーム暗号方式である。", "rationale": "RC4はストリーム暗号であり、WEPやWPAのTKIP（RC4を改良）で利用されました。", "isCorrect": true },
+          { "text": "WPA2で必須の暗号化アルゴリズムである。", "rationale": "WPA2で必須なのはAESです。RC4は脆弱性が指摘されています。", "isCorrect": false },
+          { "text": "非対称暗号方式であり、デジタル署名に利用される。", "rationale": "RC4は対称暗号方式（共通鍵暗号）です。", "isCorrect": false }
+        ],
+        "hint": "このアルゴリズムは、かつてSSLやWEPで広く使われていました。"
+      },
+      {
+        "questionNumber": 6,
+        "question": "WPAで採用された暗号化プロトコル TKIP の説明として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "AES暗号化アルゴリズムをベースにしている。", "rationale": "TKIPはWEPで使われたRC4をベースに、脆弱性を改善したものです。", "isCorrect": false },
+          { "text": "WEPの脆弱性を改善するため、パケットごとに暗号鍵を変更する。", "rationale": "TKIP (Temporal Key Integrity Protocol) は、WEPの固定鍵問題を解決するため、暗号鍵を動的に（一時的に）変更します。", "isCorrect": true },
+          { "text": "WPA2で必須のプロトコルであり、CCMPより安全性が高い。", "rationale": "WPA2で必須なのはCCMPです。TKIPはCCMPより安全性が劣るとされています。", "isCorrect": false },
+          { "text": "非対称暗号方式を利用して鍵交換を行う。", "rationale": "TKIPは共通鍵暗号（RC4ベース）のプロトコルです。", "isCorrect": false }
+        ],
+        "hint": "Temporal (一時的な) Key (鍵) Integrity (完全性) Protocol の名前の通り、鍵の管理に特徴があります。"
+      },
+      {
+        "questionNumber": 7,
+        "question": "WPA2で採用された暗号化プロトコル CCMP の説明として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "RC4暗号化アルゴリズムをベースにしている。", "rationale": "CCMPは、より強固なAES暗号化アルゴリズムをベースにしています。", "isCorrect": false },
+          { "text": "WEPとの互換性を保つために開発された。", "rationale": "CCMPはWEPとは互換性がなく、高いセキュリティレベルを提供するために新規に設計されました。", "isCorrect": false },
+          { "text": "AES暗号化アルゴリズムを使用し、強力な暗号化とメッセージ整合性保護を提供する。", "rationale": "CCMP (Counter Mode Cipher Block Chaining Message Authentication Code Protocol) は、AESを用いて暗号化と改ざん検出を行います。", "isCorrect": true },
+          { "text": "TKIPよりも安全性が低いが、処理速度が速い。", "rationale": "CCMPはTKIPよりも安全性が高いとされています。", "isCorrect": false }
+        ],
+        "hint": "WPA2のセキュリティの核となるプロトコルで、AESを利用します。"
+      },
+      {
+        "questionNumber": 8,
+        "question": "WEP方式は、暗号鍵が [____] であるため、暗号化されたパケットから暗号鍵が解読される危険性がありました。",
+        "answerOptions": [
+          { "text": "動的", "rationale": "鍵が動的なのはWPA(TKIP)の特徴です。", "isCorrect": false },
+          { "text": "固定的（静的）", "rationale": "WEPの大きな脆弱性は、全ての通信で長期間同じ暗号鍵（静的な鍵）を使い回す点にありました。", "isCorrect": true },
+          { "text": "AES", "rationale": "AESはアルゴリズム名です。", "isCorrect": false },
+          { "text": "公開鍵", "rationale": "WEPは共通鍵暗号です。", "isCorrect": false }
+        ],
+        "hint": "鍵が頻繁に変わるか、ずっと同じかを考えてみてください。"
+      },
+      {
+        "questionNumber": 9,
+        "question": "WPA2方式では、暗号化アルゴリズムに [____] を使用しています。",
+        "answerOptions": [
+          { "text": "RC4", "rationale": "RC4はWEPやWPA(TKIP)で使われました。", "isCorrect": false },
+          { "text": "AES", "rationale": "WPA2は、RC4に代わり、より強力な暗号化アルゴリズムであるAES (Advanced Encryption Standard) を採用しました。", "isCorrect": true },
+          { "text": "DES", "rationale": "DESは古い暗号規格で、無線LANでは標準採用されていません。", "isCorrect": false },
+          { "text": "TKIP", "rationale": "TKIPはプロトコル名です。", "isCorrect": false }
+        ],
+        "hint": "米国の政府標準暗号であり、現在最も広く使われている共通鍵暗号アルゴリズムの一つです。"
+      },
+      {
+        "questionNumber": 10,
+        "question": "データを1ビットや1バイトずつ逐次的に暗号化する方式を [____] 暗号と呼び、RC4がこれに分類されます。",
+        "answerOptions": [
+          { "text": "ブロック", "rationale": "ブロック暗号はAESのようにデータをまとまりで処理します。", "isCorrect": false },
+          { "text": "ストリーム", "rationale": "ストリーム暗号は、データを流れ（ストリーム）のように逐次処理する暗号方式です。", "isCorrect": true },
+          { "text": "公開鍵", "rationale": "公開鍵暗号は鍵の方式による分類です。", "isCorrect": false },
+          { "text": "非対称", "rationale": "非対称暗号は公開鍵暗号の別名です。", "isCorrect": false }
+        ],
+        "hint": "「流れ」を意味する英単語が入ります。対照的なのは「ブロック」暗号です。"
+      },
+      {
+        "questionNumber": 11,
+        "question": "暗号化と復号に同じ鍵を使用する暗号方式を何と呼ぶか。",
+        "answerOptions": [
+          { "text": "公開鍵暗号方式", "rationale": "公開鍵暗号方式は、暗号化と復号に異なる鍵（公開鍵と秘密鍵）を使用します。", "isCorrect": false },
+          { "text": "非対称暗号方式", "rationale": "非対称暗号方式は公開鍵暗号方式の別名であり、異なる鍵を使用します。", "isCorrect": false },
+          { "text": "共通鍵暗号方式", "rationale": "共通鍵暗号方式は、暗号化と復号で共通の（同じ）秘密鍵を使用するため、対称暗号方式とも呼ばれます。", "isCorrect": true },
+          { "text": "ハッシュ方式", "rationale": "ハッシュ方式は一方向性の関数であり、暗号化（復号）とは異なる目的（データの完全性検証など）で使われます。", "isCorrect": false }
+        ],
+        "hint": "鍵を安全に共有（共通に持つ）する必要があります。"
+      },
+      {
+        "questionNumber": 12,
+        "question": "暗号化に使う「公開鍵」と復号に使う「秘密鍵」という異なる鍵ペアを使用する暗号方式を何と呼ぶか。",
+        "answerOptions": [
+          { "text": "共通鍵暗号方式", "rationale": "共通鍵暗ho方式は、暗号化と復号に同じ鍵を使用します。", "isCorrect": false },
+          { "text": "対称暗号方式", "rationale": "対称暗号方式は共通鍵暗号方式の別名です。", "isCorrect": false },
+          { "text": "ストリーム暗号方式", "rationale": "ストリーム暗号はデータの処理単位（逐次的）による分類であり、鍵の方式とは異なります。", "isCorrect": false },
+          { "text": "公開鍵暗号方式", "rationale": "公開鍵暗号方式は、鍵がペア（公開鍵と秘密鍵）になっており、暗号化と復号で異なる鍵を使うため「非対称暗号方式」とも呼ばれます。", "isCorrect": true }
+        ],
+        "hint": "鍵が対称的ではない（異なる）ことから「非対称暗号方式」とも呼ばれます。"
+      },
+      {
+        "questionNumber": 13,
+        "question": "代表的な公開鍵暗号アルゴリズムであるRSA暗号の安全性は、[____] 問題の困難性を根拠としています。",
+        "answerOptions": [
+          { "text": "素因数分解", "rationale": "RSA暗号は、非常に大きな合成数を素因数分解することが計算上困難であることを安全性の根拠にしています。", "isCorrect": true },
+          { "text": "離散対数", "rationale": "離散対数問題はDiffie-Hellman鍵交換などの根拠です。", "isCorrect": false },
+          { "text": "ハッシュ衝突", "rationale": "ハッシュ衝突はハッシュ関数の安全性に関する問題です。", "isCorrect": false },
+          { "text": "巡回セールスマン", "rationale": "巡回セールスマン問題は組合せ最適化問題です。", "isCorrect": false }
+        ],
+        "hint": "大きな数を、それ以上割れない数の掛け算に分解する問題です。"
+      },
+      {
+        "questionNumber": 14,
+        "question": "RSA暗号とは対照的に、[____] 問題の困難性を根拠とする公開鍵暗号アルゴリズムには、Diffie-Hellman鍵交換や楕円曲線暗号があります。",
+        "answerOptions": [
+          { "text": "素因数分解", "rationale": "素因数分解はRSA暗号の根拠です。", "isCorrect": false },
+          { "text": "離散対数", "rationale": "ある計算結果から元の数を推測することが困難であるという「離散対数問題」は、RSAの素因数分解問題と並ぶ、公開鍵暗号の基礎です。", "isCorrect": true },
+          { "text": "ブロック暗号", "rationale": "ブロック暗号は暗号方式の分類です。", "isCorrect": false },
+          { "text": "ナップサック", "rationale": "ナップサック問題も暗号に用いられましたが、主流ではありません。", "isCorrect": false }
+        ],
+        "hint": "素因数分解ではない、もう一つの有名な数学的難問です。"
+      },
+      {
+        "questionNumber": 15,
+        "question": "暗号化される前の、元の（人間が読める）データのことを [____] と呼びます。",
+        "answerOptions": [
+          { "text": "暗号文", "rationale": "暗号文は暗号化された後のデータです。", "isCorrect": false },
+          { "text": "平文", "rationale": "平文（ひらぶん、または、へいぶん）は、暗号化によって暗号文に変換される前の、元のデータを指します。", "isCorrect": true },
+          { "text": "鍵ストリーム", "rationale": "鍵ストリームはストリーム暗号で使われる鍵の列です。", "isCorrect": false },
+          { "text": "ハッシュ値", "rationale": "ハッシュ値はハッシュ関数によって生成される値です。", "isCorrect": false }
+        ],
+        "hint": "暗号文の対義語です。"
+      },
+      {
+        "questionNumber": 16,
+        "question": "無線LANの規格であるIEEE 802.11axは、一般的に [____] と呼ばれています。",
+        "answerOptions": [
+          { "text": "Wi-Fi 4", "rationale": "Wi-Fi 4はIEEE 802.11nです。", "isCorrect": false },
+          { "text": "Wi-Fi 5", "rationale": "Wi-Fi 5はIEEE 802.11acです。", "isCorrect": false },
+          { "text": "Wi-Fi 6", "rationale": "IEEE 802.11axは、より分かりやすいマーケティング名称として「Wi-Fi 6」と名付けられました。", "isCorrect": true },
+          { "text": "Wi-Fi 6E", "rationale": "Wi-Fi 6Eは11axが6GHz帯に対応した拡張版です。", "isCorrect": false }
+        ],
+        "hint": "Wi-Fi 5 (11ac) の次の世代です。"
+      },
+      {
+        "questionNumber": 17,
+        "question": "無線LANで使用される2.4GHz帯の周波数に関する記述として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "通信速度が速く、電波干渉が少ない。", "rationale": "2.4GHz帯は、電子レンジやBluetoothなど多くの機器が使用するため、電波干渉が多いです。", "isCorrect": false },
+          { "text": "障害物に強く、遠くまで電波が届きやすい。", "rationale": "周波数が低い（波長が長い）ため、壁や扉などの障害物を回り込みやすく、電波が遠くまで届きやすい特性があります。", "isCorrect": true },
+          { "text": "Wi-Fi 6E規格で新たに追加された周波数帯である。", "rationale": "Wi-Fi 6Eで追加されたのは6GHz帯です。2.4GHz帯は初期から使われています。", "isCorrect": false },
+          { "text": "主にIEEE 802.11a規格で使用された。", "rationale": "11aは5GHz帯を使用します。2.4GHz帯は11bや11gで使用されました。", "isCorrect": false }
+        ],
+        "hint": "周波数が低い電波の特性を思い出してください。"
+      },
+      {
+        "questionNumber": 18,
+        "question": "無線LANで使用される5GHz帯の周波数に関する記述として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "障害物に強く、遠くまで電波が届きやすい。", "rationale": "5GHz帯は周波数が高い（波長が短い）ため、直進性が強く、障害物に遮られやすいです。", "isCorrect": false },
+          { "text": "電子レンジやBluetoothとの電波干渉が多い。", "rationale": "これらの機器が主に使うのは2.4GHz帯です。5GHz帯は比較的電波干渉が少ないのが特徴です。", "isCorrect": false },
+          { "text": "通信速度が速く、電波干渉が少ないため安定した通信が可能。", "rationale": "利用できるチャネル数が多く、他機器との干渉が少ないため、高速で安定した通信が可能です。", "isCorrect": true },
+          { "text": "IEEE 802.11b/g規格で主に使用された。", "rationale": "11b/gは2.4GHz帯を使用します。5GHz帯は11aや11n/ac/axで使用されます。", "isCorrect": false }
+        ],
+        "hint": "2.4GHz帯とは対照的な特徴を持っています。"
+      },
+      {
+        "questionNumber": 19,
+        "question": "Wi-Fi 6E規格で新たに使用可能になった周波数帯はどれか。",
+        "answerOptions": [
+          { "text": "2.4GHz帯", "rationale": "2.4GHz帯は初期の規格から使用されています。", "isCorrect": false },
+          { "text": "5GHz帯", "rationale": "5GHz帯はIEEE 802.11aの時代から使用されています。", "isCorrect": false },
+          { "text": "6GHz帯", "rationale": "Wi-Fi 6E (Extended) の「E」は、6GHz帯への拡張を意味し、より高速で低遅延な通信が可能になりました。", "isCorrect": true },
+          { "text": "60GHz帯", "rationale": "60GHz帯はIEEE 802.11adなどの規格で使用されますが、Wi-Fi 6Eで追加されたのは6GHz帯です。", "isCorrect": false }
+        ],
+        "hint": "Wi-Fi 6 (11ax) の拡張版（Extended）として登場しました。"
+      },
+      {
+        "questionNumber": 20,
+        "question": "2.4GHz帯は、電子レンジや [____] など、Wi-Fi以外の機器も利用するISMバンドであるため、電波干渉が起きやすいです。",
+        "answerOptions": [
+          { "text": "Bluetooth", "rationale": "2.4GHz帯は、産業・科学・医療用のISMバンドであり、Bluetooth機器やコードレス電話、電子レンジなど多くの機器が共用しています。", "isCorrect": true },
+          { "text": "気象レーダー", "rationale": "気象レーダーは5GHz帯と干渉する可能性があります。", "isCorrect": false },
+          { "text": "5G (携帯電話)", "rationale": "5Gは異なる周波数帯（Sub-6, ミリ波）を主に使用します。", "isCorrect": false },
+          { "text": "AMラジオ", "rationale": "AMラジオははるかに低い周波数帯（kHz帯）です。", "isCorrect": false }
+        ],
+        "hint": "スマートフォンとイヤホンを無線接続する技術も同じ周波数帯を使います。"
+      },
+      {
+        "questionNumber": 21,
+        "question": "5GHz帯は通信速度が速い反面、[____] に弱く、電波が遠くまで届きにくいというデメリットがあります。",
+        "answerOptions": [
+          { "text": "電波干渉", "rationale": "電波干渉に強いのが5GHz帯のメリットです。", "isCorrect": false },
+          { "text": "障害物", "rationale": "5GHz帯の電波は直進性が高いため、壁や家具などの障害物に遮られると電波が減衰しやすい特性があります。", "isCorrect": true },
+          { "text": "ハッキング", "rationale": "周波数帯とハッキングのされやすさに直接の関係はありません。", "isCorrect": false },
+          { "text": "消費電力", "rationale": "これは機器によりますが、一般的に障害物への弱さが最大のデメリットです。", "isCorrect": false }
+        ],
+        "hint": "2.4GHz帯と比べて、壁越しだとつながりにくいです。"
+      },
+      {
+        "questionNumber": 22,
+        "question": "無線LANにおいて、複数の端末が同時にデータを送信して衝突するのを防ぐためのアクセス制御方式はどれか。",
+        "answerOptions": [
+          { "text": "CSMA/CD", "rationale": "CSMA/CDは主に有線LAN (イーサネット) で使われる方式で、衝突を「検出 (Detect)」します。", "isCorrect": false },
+          { "text": "CSMA/CA", "rationale": "CSMA/CAは無線LANで使われる方式で、衝突を「回避 (Avoidance)」します。", "isCorrect": true },
+          { "text": "OFDM", "rationale": "OFDMは変調方式（データを電波に乗せる技術）の一つです。", "isCorrect": false },
+          { "text": "TKIP", "rationale": "TKIPは暗号化プロトコルの一つです。", "isCorrect": false }
+        ],
+        "hint": "有線LANとは異なり、無線では衝突の「検出」が難しいため、「回避」する仕組みが使われます。"
+      },
+      {
+        "questionNumber": 23,
+        "question": "CSMA/CA方式の動作として、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "データを送信後、衝突を検知 (Detect) したら再送する。", "rationale": "これは有線LANのCSMA/CDの説明です。無線LANでは衝突の検知が困難です。", "isCorrect": false },
+          { "text": "送信前にチャネル（電波の道）が空いているかを確認（耳をすませる）し、空いていれば送信する。", "rationale": "CSMA/CAは、まずチャネルが使用中でないか（キャリアセンス）を確認し、一定時間（+ランダム時間）空いていれば送信を開始します。", "isCorrect": true },
+          { "text": "アクセスポイントが各端末に送信の順番を割り当てる（ポーリング）。", "rationale": "CSMA/CAは基本的に早い者勝ちの自律分散制御ですが、順番待ちの仕組み（ランダムバックオフ）があります。", "isCorrect": false },
+          { "text": "周波数を高速に切り替えることで衝突を回避する。", "rationale": "これは周波数ホッピングという別の技術です。", "isCorrect": false }
+        ],
+        "hint": "Carrier Sense Multiple Access (キャリア検知・多重アクセス) という名前に動作のヒントがあります。"
+      },
+      {
+        "questionNumber": 24,
+        "question": "CSMA/CA方式では、チャネルが空いていることを確認した後、[____] な時間だけ待機してから送信を開始することで、複数の端末が同時に送信し始めるのを防ぎます。",
+        "answerOptions": [
+          { "text": "ランダム", "rationale": "チャネルが空いたことを確認した後、各端末がランダムな時間（ランダムバックオフ）待機することで、送信タイミングをずらし、衝突を回避します。", "isCorrect": true },
+          { "text": "固定", "rationale": "固定の時間だと、待っていた端末が一斉に送信してしまい衝突します。", "isCorrect": false },
+          { "text": "非常に長い", "rationale": "長く待つと効率が悪くなります。ランダムで短い時間です。", "isCorrect": false },
+          { "text": "ゼロ", "rationale": "待機時間がゼロ（空いたら即送信）だと、複数の端末が同時に送信して衝突します。", "isCorrect": false }
+        ],
+        "hint": "もし全員が「空いた瞬間に」送信したら、また衝突してしまいます。"
+      },
+      {
+        "questionNumber": 25,
+        "question": "産業(Industrial)、科学(Scientific)、医療(Medical) 用に確保された、免許不要で利用できる周波数帯を [____] バンドと呼びます。",
+        "answerOptions": [
+          { "text": "Wi-Fi", "rationale": "Wi-Fiは技術の名称です。", "isCorrect": false },
+          { "text": "ISM", "rationale": "ISMバンドは、産業・科学・医療分野で自由に使用できる周波数帯で、無線LAN (2.4GHz) やBluetoothもこれを利用しています。", "isCorrect": true },
+          { "text": "VHF", "rationale": "VHFはテレビ放送などに使われる周波数帯です。", "isCorrect": false },
+          { "text": "UHF", "rationale": "UHFはテレビ放送や携帯電話に使われる周波数帯です。", "isCorrect": false }
+        ],
+        "hint": "それぞれの英単語の頭文字をとっています。"
+      },
+      {
+        "questionNumber": 26,
+        "question": "2.4GHz帯と5GHz帯の両方の周波数帯に対応した無線LAN機器を [____] 対応デバイスと呼びます。",
+        "answerOptions": [
+          { "text": "OFDM", "rationale": "OFDMは変調方式です。", "isCorrect": false },
+          { "text": "Wi-Fi 6", "rationale": "Wi-Fi 6は規格名で、デュアルバンド対応が一般的ですが、用語そのものではありません。", "isCorrect": false },
+          { "text": "デュアルバンド", "rationale": "「デュアル (Dual)」は「2つの」という意味で、2つの周波数帯（バンド）を使い分けられる機器を指します。", "isCorrect": true },
+          { "text": "CSMA/CA", "rationale": "CSMA/CAはアクセス制御方式です。", "isCorrect": false }
+        ],
+        "hint": "「2つ」を意味する英単語が入ります。"
+      },
+      {
+        "questionNumber": 27,
+        "question": "データを複数のキャリア（搬送波）に分割して同時に送信するデジタル変調方式で、IEEE 802.11a/g/n/ac/axなどで採用されている技術はどれか。",
+        "answerOptions": [
+          { "text": "CSMA/CA", "rationale": "CSMA/CAはアクセス制御方式（通信の順番待ちのルール）です。", "isCorrect": false },
+          { "text": "OFDM", "rationale": "OFDM (Orthogonal Frequency-Division Multiplexing: 直交周波数分割多重) は、データを多数のサブキャリアに分割して伝送するマルチキャリア変調方式です。", "isCorrect": true },
+          { "text": "CCMP", "rationale": "CCMPは暗号化プロトコルです。", "isCorrect": false },
+          { "text": "RC4", "rationale": "RC4は暗号化アルゴリズムです。", "isCorrect": false }
+        ],
+        "hint": "マルチキャリア変調方式の代表例です。"
+      },
+      {
+        "questionNumber": 28,
+        "question": "Bluetoothなどで使用され、電波の周波数を高速に切り替えることで、干渉や盗聴を防ぐスペクトル拡散方式はどれか。",
+        "answerOptions": [
+          { "text": "周波数ホッピング", "rationale": "周波数ホッピング (Frequency Hopping) は、使用する周波数をあらかじめ決められたパターンで高速に切り替える（ホッピングする）技術です。", "isCorrect": true },
+          { "text": "直接拡散", "rationale": "直接拡散 (Direct Sequence) は、データを広い周波数帯域に拡散させる別のスペクトル拡散方式です。", "isCorrect": false },
+          { "text": "OFDM", "rationale": "OFDMはマルチキャリア変調方式であり、スペクトル拡散とは異なります。", "isCorrect": false },
+          { "text": "CSMA/CA", "rationale": "CSMA/CAはアクセス制御方式です。", "isCorrect": false }
+        ],
+        "hint": "周波数を「飛び跳ねる」ように切り替えることから名付けられています。"
+      },
+      {
+        "questionNumber": 29,
+        "question": "無線LANの変調方式の一つである「直接拡散」方式（DSSS）は、どの規格で主に使用されたか。",
+        "answerOptions": [
+          { "text": "IEEE 802.11a (5GHz帯)", "rationale": "11aはOFDMを使用します。", "isCorrect": false },
+          { "text": "IEEE 802.11b (2.4GHz帯)", "rationale": "初期の規格である11bは、直接拡散 (DSSS) 方式を使用していました。", "isCorrect": true },
+          { "text": "IEEE 802.11g (2.4GHz帯)", "rationale": "11gは11bとの互換性を持ちつつ、高速化のためにOFDMを採用しました。", "isCorrect": false },
+          { "text": "IEEE 802.11ac (5GHz帯)", "rationale": "11acはOFDMをさらに発展させた方式を使用しています。", "isCorrect": false }
+        ],
+        "hint": "初期の2.4GHz帯の規格で採用されていました。"
+      },
+      {
+        "questionNumber": 30,
+        "question": "CSMA/CA方式において、アクセスポイント（AP）から送信端末に対し、「送信しても大丈夫（送信可）」であることを伝える信号を [____] 信号と呼びます。",
+        "answerOptions": [
+          { "text": "ACK", "rationale": "ACKは受信確認信号です。", "isCorrect": false },
+          { "text": "RTS", "rationale": "RTS (Request to Send) は送信端末からAPへの送信要求です。", "isCorrect": false },
+          { "text": "CTS", "rationale": "CTS (Clear to Send) 信号は、データ送信の準備ができたことを示す制御信号です。", "isCorrect": true },
+          { "text": "WEP", "rationale": "WEPは暗号化方式です。", "isCorrect": false }
+        ],
+        "hint": "「送信可」を意味する英語の頭文字です。"
+      }
+    ];
+
+    /**
+     * 練習問題ページを動的に生成する
+     */
+    function createPracticePage() {
+      const container = document.getElementById('practice-container');
+      if (!container) return;
+
+      practiceQuestions.forEach((q) => {
+        let optionsHtml = '';
+        let correctText = '';
+        let correctRationale = '';
+        let otherRationales = '';
+
+        q.answerOptions.forEach(opt => {
+          if (opt.isCorrect) {
+            correctText = opt.text;
+            correctRationale = opt.rationale;
+          } else {
+            // 他
+            otherRationales += `<p class="mt-2 text-sm text-gray-600"><b>・${opt.text}:</b> ${opt.rationale}</p>`;
+          }
+          
+          // 解答が最初から強調されないように修正
+          optionsHtml += `
+            <label class="flex items-center p-3 rounded-lg border border-gray-200 bg-white">
+              <input type="radio" name="q${q.questionNumber}" class="mr-3" disabled>
+              <span>${opt.text}</span>
+            </label>
+          `;
+        });
+
+        const questionEl = document.createElement('div');
+        questionEl.className = 'bg-white p-6 rounded-lg shadow-md mb-6';
+        questionEl.innerHTML = `
+          <h3 class="text-lg font-semibold mb-4">問題 ${q.questionNumber}: ${q.question}</h3>
+          <div class="space-y-3">${optionsHtml}</div>
+          <button class="toggle-answer mt-5 bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg text-sm transition duration-300">
+            解答・解説を表示
+          </button>
+          <div class="answer-details hidden mt-4 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+            <p class="font-bold text-lg text-blue-700">正解: ${correctText}</p>
+            <p class="mt-2 text-sm"><b>【正解の解説】</b> ${correctRationale}</p>
+            <hr class="my-3">
+            <p class="mt-2 text-sm font-semibold">【他の選択肢】</p>
+            ${otherRationales}
+          </div>
+        `;
+        container.appendChild(questionEl);
+      });
+
+      // イベントリスナーをコンテナに設定（イベント委任）
+      container.addEventListener('click', function(e) {
+        if (e.target.classList.contains('toggle-answer')) {
+          const details = e.target.nextElementSibling;
+          const isHidden = details.classList.toggle('hidden');
+          e.target.textContent = isHidden ? '解答・解説を表示' : '解答・解説を隠す';
+        }
+      });
+    }
+
+    // DOM読み込み完了時にページを生成
+    document.addEventListener('DOMContentLoaded', createPracticePage);
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>無線LAN 学習サイト - 実力テスト 第2回</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    /* 採点後のスタイル */
+    .correct-answer {
+      border: 2px solid #10B981; /* Tailwind green-500 */
+      background-color: #F0FDF4; /* green-50 */
+    }
+    .incorrect-answer {
+      border: 2px solid #EF4444; /* Tailwind red-500 */
+      background-color: #FEF2F2; /* red-50 */
+    }
+    /* 正解の選択肢をハイライト */
+    .correct-option {
+        background-color: #D1FAE5; /* green-100 */
+        border-color: #10B981 !important;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen">
+  <header class="bg-white shadow-md">
+    <div class="container mx-auto px-6 py-5">
+      <h1 class="text-3xl font-bold text-blue-700">5-2 無線LAN 学習サイト</h1>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-6 py-8">
+    <h2 class="text-2xl font-semibold mb-6 text-gray-700">実力テスト 第2回 (20問)</h2>
+    
+    <!-- スコア表示欄 -->
+    <div id="score-container" class="hidden sticky top-4 bg-white p-5 rounded-lg shadow-xl mb-8 z-10 text-center border-t-4 border-blue-500">
+      <h3 id="score-text" class="text-3xl font-bold text-blue-700"></h3>
+    </div>
+
+    <form id="test-form">
+      <div id="test-container">
+        <!-- テスト問題はここにJavaScriptによって挿入されます -->
+      </div>
+      <button type="submit" id="grade-button" class="w-full mt-8 bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-lg text-xl shadow-lg transition duration-300 transform hover:-translate-y-1">
+        採点する
+      </button>
+    </form>
+  </main>
+
+  <footer class="text-center py-6 mt-8 border-t border-gray-200">
+    <a href="index.html" class="text-blue-600 hover:underline">&larr; トップページに戻る</a>
+  </footer>
+
+  <script>
+    // 【実力テスト第2回データ】
+    const testQuestions = [
+      {
+        "questionNumber": 1, "question": "初期の無線LAN暗号化規格であるWEPで採用されていた、ストリーム暗号アルゴリズムはどれか。",
+        "answerOptions": [
+          { "text": "AES", "rationale": "AESはブロック暗号アルゴリズムで、WPA2で採用されました。", "isCorrect": false },
+          { "text": "DES", "rationale": "DESはブロック暗号アルゴリズムですが、WEPでは採用されていません。", "isCorrect": false },
+          { "text": "RC4", "rationale": "RC4はストリーム暗号アルゴリズムで、WEPの暗号化に（脆弱性がありながらも）使用されていました。", "isCorrect": true },
+          { "text": "RSA", "rationale": "RSAは公開鍵暗号アルゴリズムです。", "isCorrect": false }
+        ], "hint": "脆弱性が指摘され、現在は非推奨となっているストリーム暗号です。"
+      },
+      {
+        "questionNumber": 2, "question": "WPAは、WEPの脆弱性であった固定鍵問題を解決するため、RC4をベースに暗号鍵を動的に変更する [____] という技術を採用しました。",
+        "fillInTheBlank": { "keywords": ["TKIP", "Temporal Key Integrity Protocol"], "explanation": "WPAは、WEPのハードウェアを活かしつつセキュリティを向上させるため、TKIP (Temporal Key Integrity Protocol) を採用しました。" },
+        "hint": "WPAで採用された暗号化プロトコルです。"
+      },
+      {
+        "questionNumber": 3, "question": "WPA2で必須とされる、AES暗号化アルゴリズムをベースにした暗号化プロトコルは [____] です。",
+        "fillInTheBlank": { "keywords": ["CCMP", "CCM Protocol"], "explanation": "WPA2は、AESをベースとした強固なプロトコルであるCCMPを採用し、TKIPよりも高いセキュリティレベルを実現しました。" },
+        "hint": "TKIPの後継としてWPA2で標準となったプロトコルです。"
+      },
+      {
+        "questionNumber": 4, "question": "WPA2で採用されているAESは、データを特定の長さ（ブロック）単位で処理する [____] 暗号方式に分類されます。",
+        "fillInTheBlank": { "keywords": ["ブロック", "ブロック暗号"], "explanation": "AESは、データを128ビットなどの固定長のブロックに分割して暗号化処理を行うブロック暗号方式です。" },
+        "hint": "ストリーム暗号の対義語です。"
+      },
+      {
+        "questionNumber": 5, "question": "WEPで採用されていたRC4は、データを逐次的に処理する [____] 暗号方式に分類されます。",
+        "fillInTheBlank": { "keywords": ["ストリーム", "ストリーム暗号"], "explanation": "RC4は、データを1ビットや1バイト単位で順次暗号化していくストリーム暗号方式です。" },
+        "hint": "ブロック暗号の対義語です。"
+      },
+      {
+        "questionNumber": 6, "question": "非対称暗号方式（公開鍵暗号方式）で使用される鍵のペアは、[____] 鍵と秘密鍵です。",
+        "fillInTheBlank": { "keywords": ["公開", "こうかい"], "explanation": "非対称暗号方式では、一般に公開してもよい「公開鍵」と、自分だけが秘密に持つ「秘密鍵」の2つを使用します。" },
+        "hint": "誰にでも渡すことができる方の鍵です。"
+      },
+      {
+        "questionNumber": 7, "question": "対称暗号方式（共通鍵暗号方式）の主なデメリットはどれか。",
+        "answerOptions": [
+          { "text": "暗号化・復号の処理速度が遅い。", "rationale": "処理速度が速いことは、むしろメリットです。", "isCorrect": false },
+          { "text": "鍵の管理（安全な共有）が難しい。", "rationale": "通信相手と「同じ鍵」を秘密裏に共有する必要があり、特に通信相手が多い場合に鍵の管理が困難になります。", "isCorrect": true },
+          { "text": "アルゴリズムが非常に複雑である。", "rationale": "アルゴリズムは非対称暗号に比べて単純なものが多く、処理が高速です。", "isCorrect": false },
+          { "text": "デジタル署名に利用できない。", "rationale": "これは非対称暗号と比較した際の特徴ではありますが、鍵管理の難しさが最大のデメリットとされることが多いです。", "isCorrect": false }
+        ], "hint": "通信する前に、相手にどうやって「合言葉」を安全に伝えますか？"
+      },
+      {
+        "questionNumber": 8, "question": "大きな合成数の [____] が困難であることを安全性の根拠とする公開鍵暗号アルゴリズムはRSAです。",
+        "fillInTheBlank": { "keywords": ["素因数分解", "そいんすうぶんかい"], "explanation": "RSAは、非常に大きな数を素数の積に分解すること（素因数分解）が計算上非常に難しいことを利用しています。" },
+        "hint": "ある数を、それ以上割れない数の掛け算に分解することです。"
+      },
+      {
+        "questionNumber": 9, "question": "Diffie-Hellman鍵交換や楕円曲線暗号の安全性の根拠となっている数学的な問題はどれか。",
+        "answerOptions": [
+          { "text": "素因数分解問題", "rationale": "素因数分解問題は、RSA暗号の安全性の根拠です。", "isCorrect": false },
+          { "text": "離散対数問題", "rationale": "離散対数問題は、ある計算結果から元の数を推測することが困難であるという問題で、DH鍵交換などに利用されます。", "isCorrect": true },
+          { "text": "ハッシュ衝突問題", "rationale": "ハッシュ衝突問題は、ハッシュ関数の安全性に関連する問題です。", "isCorrect": false },
+          { "text": "ナップサック問題", "rationale": "ナップサック問題は、かつて暗号に利用されようとしましたが、現在は安全性の根拠としては主流ではありません。", "isCorrect": false }
+        ], "hint": "RSAが利用する問題とは異なる、もう一方の有名な数学的難問です。"
+      },
+      {
+        "questionNumber": 10, "question": "暗号化処理を施す前の、元のデータを [____] と呼びます。",
+        "fillInTheBlank": { "keywords": ["平文", "ひらぶん", "クリアテキスト"], "explanation": "平文（ひらぶん）は、暗号化によって保護される対象のデータであり、暗号化後は暗号文となります。" },
+        "hint": "暗号文の反対の言葉です。"
+      },
+      {
+        "questionNumber": 11, "question": "5GHz帯の無線LANが2.4GHz帯と比べて電波干渉を受けにくい主な理由はどれか。",
+        "answerOptions": [
+          { "text": "法律で5GHz帯の利用が厳しく制限されているため。", "rationale": "5GHz帯も広く利用されていますが、利用するチャネルが多いため分散されます。", "isCorrect": false },
+          { "text": "電子レンジやBluetoothなど、干渉源となる機器が主に2.4GHz帯を使用しているため。", "rationale": "5GHz帯は、ISMバンドである2.4GHz帯と異なり、家庭内の主要な干渉源と周波数が重複しにくいです。", "isCorrect": true },
+          { "text": "5GHz帯の電波は障害物に強いため。", "rationale": "5GHz帯は障害物に弱い（遮蔽されやすい）特性があります。", "isCorrect": false },
+          { "text": "5GHz帯は周波数が低く、電波が安定しているため。", "rationale": "5GHz帯は2.4GHz帯よりも周波数が高いです。", "isCorrect": false }
+        ], "hint": "2.4GHz帯（ISMバンド）を多くの機器が「共用」していることがヒントです。"
+      },
+      {
+        "questionNumber": 12, "question": "無線LANの2.4GHz帯と干渉する可能性が最も高い機器の組み合わせはどれか。",
+        "answerOptions": [
+          { "text": "電子レンジ、Bluetooth機器", "rationale": "電子レンジとBluetoothは、どちらも2.4GHz帯（ISMバンド）を使用するため、無線LAN（2.4GHz帯）の通信に干渉する代表的な機器です。", "isCorrect": true },
+          { "text": "テレビ、エアコン", "rationale": "これら家電のリモコンは赤外線を使うことが多く、Wi-Fiの電波干渉の主な原因ではありません。", "isCorrect": false },
+          { "text": "気象レーダー、航空レーダー", "rationale": "これらのレーダーと干渉する可能性があるのは、5GHz帯（W53, W56）です。", "isCorrect": false },
+          { "text": "AMラジオ、FMラジオ", "rationale": "ラジオ放送は、無線LANよりもはるかに低い周波数帯を使用します。", "isCorrect": false }
+        ], "hint": "ISMバンド（産業・科学・医療用バンド）で動作する機器を思い出してください。"
+      },
+      {
+        "questionNumber": 13, "question": "IEEE 802.11ax規格の、より一般的に知られているマーケティング上の通称は [____] です。",
+        "fillInTheBlank": { "keywords": ["Wi-Fi 6", "wifi6", "ワイファイ6"], "explanation": "IEEE 802.11axは「Wi-Fi 6」と呼ばれます。ちなみに11acはWi-Fi 5、11nはWi-Fi 4です。" },
+        "hint": "Wi-Fi 5 の次の世代です。"
+      },
+      {
+        "questionNumber": 14, "question": "CSMA/CA方式において、端末がデータを送信する前に、まず電波の空き状況を確認する動作を何と呼ぶか。",
+        "answerOptions": [
+          { "text": "キャリアセンス（キャリア検知）", "rationale": "「キャリア（搬送波）をセンス（感知）する」という意味で、チャネルが使用中でないか（空いているか）を聴き耳を立てる動作です。", "isCorrect": true },
+          { "text": "ランダムバックオフ", "rationale": "ランダムバックオフは、キャリアセンスで「空いている」と判断した後、衝突を避けるためにランダムな時間だけ待つ動作です。", "isCorrect": false },
+          { "text": "衝突検出 (Collision Detection)", "rationale": "これは有線LANのCSMA/CDの動作です。", "isCorrect": false },
+          { "text": "周波数ホッピング", "rationale": "これはスペクトル拡散方式の一つで、アクセス制御とは異なります。", "isCorrect": false }
+        ], "hint": "「電波（キャリア）があるか検知する」という意味です。"
+      },
+      {
+        "questionNumber": 15, "question": "無線LANのCSMA/CA方式において、受信側（APなど）が送信側（端末）に対し「データを送信しても良い」と許可を伝える信号は [____] （送信可）信号です。",
+        "fillInTheBlank": { "keywords": ["CTS", "Clear to Send"], "explanation": "CTS (Clear to Send) 信号は、受信準備が完了し、送信を開始してよいことを伝える信号です。（RTS/CTS制御の一部）" },
+        "hint": "英語3文字の略称です。"
+      },
+      {
+        "questionNumber": 16, "question": "次のうち、ISMバンド (2.4GHz帯) を利用する機器として、適切でないものはどれか。",
+        "answerOptions": [
+          { "text": "無線LAN (IEEE 802.11b/g/n)", "rationale": "これらの規格は2.4GHz帯のISMバンドを利用します。", "isCorrect": false },
+          { "text": "Bluetooth機器", "rationale": "Bluetoothも2.4GHz帯のISMバンドを利用するため、Wi-Fiと干渉することがあります。", "isCorrect": false },
+          { "text": "電子レンジ", "rationale": "電子レンジが食品を加熱するために使うマイクロ波は、2.4GHz帯のISMバンドの周波数です。", "isCorrect": false },
+          { "text": "気象レーダー", "rationale": "気象レーダーや航空レーダーは、主に5GHz帯（W53, W56）と周波数が重複する可能性があり、ISMバンドではありません。", "isCorrect": true }
+        ], "hint": "5GHz帯の無線LANが干渉を避けるためにDFS機能（レーダー回避）を搭載していることを思い出してください。"
+      },
+      {
+        "questionNumber": 17, "question": "2.4GHz帯の無線LAN規格 (IEEE 802.11bなど) で、他のシステムとの干渉を避けるために用いられた変調方式はどれか。",
+        "answerOptions": [
+          { "text": "スペクトル拡散変調方式", "rationale": "ISMバンドのように干渉が多い環境でも通信品質を保つため、スペクトル拡散変調方式（DSSSやFHSS）が用いられました。", "isCorrect": true },
+          { "text": "CSMA/CA", "rationale": "CSMA/CAはアクセス制御方式であり、変調方式ではありません。", "isCorrect": false },
+          { "text": "AES", "rationale": "AESは暗号化アルゴリズムです。", "isCorrect": false },
+          { "text": "シングルキャリア方式", "rationale": "スペクトル拡散方式は、シングルキャリア方式とは異なるアプローチです。", "isCorrect": false }
+        ], "hint": "ノイズや干渉に強くするため、信号を広い周波数帯域に「拡散」させる技術です。"
+      },
+      {
+        "questionNumber": 18, "question": "IEEE 802.11a/g/n/ac/axなどの高速な無線LAN規格で採用されている、データを多数のサブキャリアに分割して伝送するマルチキャリア変調方式は [____] です。",
+        "fillInTheBlank": { "keywords": ["OFDM", "Orthogonal Frequency-Division Multiplexing", "直交周波数分割多重"], "explanation": "OFDM (直交周波数分割多重) は、高速通信と周波数利用効率を両立するマルチキャリア変調方式で、現在の無線LANや携帯電話 (LTE, 5G) の主流技術です。" },
+        "hint": "英語4文字の略称で、現在の高速無線通信の基盤技術です。"
+      },
+      {
+        "questionNumber": 19, "question": "IEEE 802.11g規格が使用する周波数帯は [____] 帯です。",
+        "fillInTheBlank": { "keywords": ["2.4GHz", "2.4", "2.4ギガヘルツ"], "explanation": "IEEE 802.11gは、11bと同じ2.4GHz帯を使用しつつ、変調方式にOFDMを採用することで高速化（最大54Mbps）を実現し、11bとの互換性も持ちました。" },
+        "hint": "IEEE 802.11bと互換性を持ちつつ高速化した規格です。"
+      },
+      {
+        "questionNumber": 20, "question": "5GHz帯の無線LANに関する記述のうち、正しいものはどれか。",
+        "answerOptions": [
+          { "text": "全ての周波数帯域（5.2GHz, 5.3GHz, 5.6GHz帯）が、屋外で自由に利用できる。", "rationale": "5GHz帯のうち、5.2GHz帯や5.3GHz帯は基本的に屋内利用に限られ、屋外利用には気象レーダーとの干渉回避（DFS）など条件があります。", "isCorrect": false },
+          { "text": "IEEE 802.11b規格で初めて採用された。", "rationale": "11bは2.4GHz帯です。5GHz帯を初めて採用したのは11aです。", "isCorrect": false },
+          { "text": "2.4GHz帯に比べて障害物に強い。", "rationale": "2.4GHz帯に比べて障害物に弱い（遮蔽されやすい）のが特徴です。", "isCorrect": false },
+          { "text": "IEEE 802.11a, 11n, 11ac, 11axなどで使用される。", "rationale": "11a以降の多くの高速規格で、電波干渉の少ない5GHz帯が利用されています（11n/axは2.4GHz帯も利用可能）。", "isCorrect": true }
+        ], "hint": "5GHz帯は、11a規格で初めて導入され、その後の高速規格の主流となりました。"
+      }
+    ];
+
+    /**
+     * テストページを動的に生成する
+     */
+    function createTestPage() {
+      const container = document.getElementById('test-container');
+      if (!container) return;
+
+      testQuestions.forEach((q, index) => {
+        const qIndex = index + 1;
+        const questionEl = document.createElement('div');
+        questionEl.id = `q-container-${qIndex}`;
+        questionEl.className = 'question-container bg-white p-6 rounded-lg shadow-md mb-6 transition-all duration-300';
+        
+        // 穴埋め問題の [____] を見栄えよく置換
+        let questionText = q.question.replace(/\[____\]/g, '<span class="font-bold text-blue-600">[ 穴埋め ]</span>');
+        
+        let contentHtml = `<h3 class="text-lg font-semibold mb-4">問題 ${q.questionNumber}: ${questionText}</h3>`;
+
+        if (q.answerOptions) {
+          // 4択問題
+          contentHtml += `<div class="space-y-3" data-q-type="mc" data-q-index="${qIndex}">`;
+          q.answerOptions.forEach((opt, optIndex) => {
+            contentHtml += `
+              <label class="flex items-center p-3 rounded-lg border border-gray-300 hover:bg-gray-50 cursor-pointer transition-colors">
+                <input type="radio" name="q${qIndex}" value="${opt.text}" class="mr-3">
+                <span>${opt.text}</span>
+              </label>
+            `;
+          });
+          contentHtml += '</div>';
+        } else if (q.fillInTheBlank) {
+          // 穴埋め問題
+          contentHtml += `
+            <div data-q-type="fill" data-q-index="${qIndex}">
+              <input type="text" name="q${qIndex}" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="解答を入力してください">
+            </div>
+          `;
+        }
+        contentHtml += `<div class="feedback hidden mt-4 p-4 bg-gray-50 rounded-lg text-sm border-l-4 border-gray-300"></div>`;
+        questionEl.innerHTML = contentHtml;
+        container.appendChild(questionEl);
+      });
+    }
+
+    /**
+     * テストを採点する
+     */
+    function gradeTest(e) {
+      e.preventDefault();
+      let score = 0;
+      const form = document.getElementById('test-form');
+      const formData = new FormData(form);
+
+      testQuestions.forEach((q, index) => {
+        const qIndex = index + 1;
+        const container = document.getElementById(`q-container-${qIndex}`);
+        const feedbackEl = container.querySelector('.feedback');
+        const userAnswer = formData.get(`q${qIndex}`)?.trim() || "";
+        
+        let isCorrect = false;
+        let correctText = "";
+        let explanation = "";
+
+        if (q.answerOptions) {
+          // 4択問題の採点
+          const correctOption = q.answerOptions.find(opt => opt.isCorrect);
+          correctText = correctOption.text;
+          if (userAnswer === correctText) {
+            isCorrect = true;
+          }
+          
+          // 正解の選択肢をハイライト
+          container.querySelectorAll('label').forEach(label => {
+            const input = label.querySelector('input');
+            if (input && input.value === correctText) {
+                label.classList.add('correct-option');
+            }
+          });
+          feedbackEl.innerHTML = `<p class="font-bold text-lg">正解: ${correctText}</p>`;
+
+        } else if (q.fillInTheBlank) {
+          // 穴埋め問題の採点
+          const keywords = q.fillInTheBlank.keywords;
+          correctText = keywords.join(' / ');
+          explanation = q.fillInTheBlank.explanation;
+          
+          // ユーザーの回答がキーワードのいずれかを含んでいれば正解 (大文字小文字を区別しない)
+          if (userAnswer && keywords.some(key => userAnswer.toLowerCase().includes(key.toLowerCase()))) {
+            isCorrect = true;
+          }
+          feedbackEl.innerHTML = `<p class="font-bold text-lg">正解のキーワード: ${correctText}</p><p class="mt-2">${explanation}</p>`;
+        }
+
+        // コンテナのスタイルを更新
+        container.classList.remove('border-gray-200');
+        if (isCorrect) {
+          score++;
+          container.classList.add('correct-answer');
+          feedbackEl.classList.replace('border-gray-300', 'border-green-500');
+        } else {
+          container.classList.add('incorrect-answer');
+          feedbackEl.classList.replace('border-gray-300', 'border-red-500');
+        }
+        feedbackEl.classList.remove('hidden');
+      });
+
+      // スコアを表示
+      const scoreContainer = document.getElementById('score-container');
+      const scoreText = document.getElementById('score-text');
+      scoreText.textContent = `あなたのスコア: ${score} / ${testQuestions.length} 点`;
+      scoreContainer.classList.remove('hidden');
+      
+      // ページトップにスクロール
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      
+      // フォームを無効化
+      form.querySelectorAll('input, button').forEach(el => el.disabled = true);
+      const gradeButton = document.getElementById('grade-button');
+      gradeButton.textContent = '採点済み';
+      gradeButton.classList.replace('bg-green-600', 'bg-gray-400');
+      gradeButton.classList.remove('hover:bg-green-700');
+    }
+
+    // DOM読み込み完了時にページを生成
+    document.addEventListener('DOMContentLoaded', createTestPage);
+    // フォーム送信（採点）イベント
+    document.getElementById('test-form').addEventListener('submit', gradeTest);
+  </script>
+</body>
+</html>
